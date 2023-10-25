@@ -6,3 +6,5 @@ A background can be made to start the player with more cargo, with a unique skil
 ## Implementing Backgrounds
 
 To create a new background, you will have to first create a ``character_backgrounds.csv`` in your mods ``data/config/exerelin`` folder. To do this, go to the same folder location within the Nexerelin and copy its ``character_backgrounds.csv`` in to your own folder.
+
+![](https://imgur.com/ry0nkos.png)
