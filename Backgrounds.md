@@ -33,7 +33,7 @@ public class ExampleCharacterBackground extends BaseCharacterBackground {
 }
 ```
 
-For this example, the path we put in the "plugin" column in our csv would be ``exerelin.campaign.backgrounds.ExampleCharacterBackground``. With this you could technicly start the game and see your background appear in the selection. However the plugin can be used to specialise your background a lot more. For example, you could overwrite the getTitle() method and make the name of the faction you have choosen appear in the name.
+For this example, the path we put in the ``plugin`` column in our csv would be ``exerelin.campaign.backgrounds.ExampleCharacterBackground``. With this you could technicly start the game and see your background appear in the selection. However the plugin can be used to give more functionality to your background. For example, you could overwrite the getTitle() method and make the name of the faction you have choosen appear in the name.
 
 ```java
     @Override
