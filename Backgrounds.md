@@ -20,4 +20,53 @@ Clear out all the rows and fill them in with your own details.
 **plugin**: The classpath for the ``BaseCharacterBackground`` class that is supposed to be run, more details in the next section.
 
 ## The BaseCharacterBackground Plugin.
+Each background requires a plugin, this plugin can be used to modify various details of the background or to execute specific code on game start if the background was picked. For this you have to create a new java class that extends the ``BaseCharacterBackground`` class found under the ``exerelin.campaign.backgrounds`` path.
 
+```java
+package exerelin.campaign.backgrounds;
+
+import com.fs.starfarer.api.campaign.FactionSpecAPI;
+import exerelin.utilities.NexFactionConfig;
+
+public class ExampleCharacterBackground extends BaseCharacterBackground {
+
+}
+```
+
+For this example, the path we put in the "plugin" column in our csv would be ``exerelin.campaign.backgrounds.ExampleCharacterBackground``. With this you could technicly start the game and see your background appear in the selection. However the plugin can be used to specialise your background a lot more. For example, you could overwrite the getTitle() method and make the name of the faction you have choosen appear in the name.
+
+```java
+    @Override
+    public String getTitle(FactionSpecAPI factionSpec, NexFactionConfig factionConfig) {
+        return factionSpec.getDisplayName() + " Officer";
+    }
+```
+
+You could make your Background only appear if the faction you have choosen are considered Pirates. Note how most methods pass both the vanilla ``FactionSpecAPI`` and the ``NexFactionConfig``, which provides you with a lot of information about what faction has been picked.
+
+```java
+    @Override
+    public boolean shouldShowInSelection(FactionSpecAPI factionSpec, NexFactionConfig factionConfig) {
+        return factionConfig.pirateFaction;
+    }
+```
+
+
+You could add more information or ui elements to the selection-hover tooltip. The Heavy-Debt background as an example uses this to show the debt calculation if F1 is pressed.
+
+```java
+    @Override
+    public void addTooltipForSelection(TooltipMakerAPI tooltip, FactionSpecAPI factionSpec, NexFactionConfig factionConfig, Boolean expanded) {
+        super.addTooltipForSelection(tooltip, factionSpec, factionConfig, expanded);
+
+        int base = HeavyDebtObligation.DEBT_BASE;
+        int perLevel = HeavyDebtObligation.DEBT_PER_LEVEL;
+        float mult = Global.getSettings().getFloat("nex_spacerDebtMult");
+
+        if (expanded) {
+            tooltip.addSpacer(10f);
+            tooltip.addPara("The formula for debt calculation is: (" + base + " + (" + perLevel + " * level)) * " + mult, 0f, Misc.getTextColor(), Misc.getHighlightColor(),
+                    "" + base, "" + perLevel, "level","" + mult);
+        }
+    }
+```
