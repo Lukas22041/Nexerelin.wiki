@@ -70,3 +70,18 @@ You could add more information or ui elements to the selection-hover tooltip. Th
         }
     }
 ```
+
+And to end it off, the plugin has four methods that equal that of the ``BaseModPlugins`` new game creation methods, meaning they let you execute code during specific parts of new game creation. The example below uses it to give the player the navigation skill from the start.
+
+```java
+    @Override
+    public void onNewGameAfterTimePass(FactionSpecAPI factionSpec, NexFactionConfig factionConfig) {
+        Global.getSector().getPlayerPerson().getStats().setSkillLevel(Skills.NAVIGATION, 1f);
+    }
+```
+
+Theres more methods that can be overwriten, so make sure to check the rest out to see if they may help you accomplish what you were meaning to do.
+
+## Detecting a choosen background
+
+``CharacterBackgroundUtils.isBackgroundActive("backgroundID")`` will return true if the specific background id equals that of the choosen background. There is also the ``Nex_HasBackground backgroundIDHere`` command for rules.csv
