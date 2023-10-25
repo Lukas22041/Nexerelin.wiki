@@ -71,7 +71,7 @@ You could add more information or ui elements to the selection-hover tooltip. Th
     }
 ```
 
-And to end it off, the plugin has four methods that equal that of the ``BaseModPlugins`` new game creation methods, meaning they let you execute code during specific parts of new game creation. The example below uses it to give the player the navigation skill from the start.
+And to end it off, the plugin has four methods that equal that of the ``BaseModPlugin`` new game creation methods, meaning they let you execute code during specific parts of new game creation. The example below uses it to give the player the navigation skill from the start.
 
 ```java
     @Override
